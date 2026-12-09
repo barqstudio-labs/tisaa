@@ -4,6 +4,7 @@ import {useTranslation} from "src/i18n";
 import Button from "src/components/Button";
 import {GameState} from "src/context/GameContext";
 import {parseSudoku, stringifySudoku} from "src/lib/engine/utility";
+import {digits} from "src/utils/digits";
 import {
   getCollectionPuzzleRawSync,
   loadCollectionPuzzleRaw,
@@ -104,7 +105,7 @@ const NextSudokuButton = ({gameState, onAdvance}: {gameState: GameState; onAdvan
       <Button variant="accent" className="w-full">
         {t("select_next_sudoku", {
           collection: collectionName,
-          sudokuIndex: nextSudokuParams.sudokuIndex,
+          sudokuIndex: digits(nextSudokuParams.sudokuIndex),
         })}
       </Button>
     </Link>
