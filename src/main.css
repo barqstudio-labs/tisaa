@@ -1,0 +1,519 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/readex-pro-arabic-400.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/readex-pro-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/readex-pro-arabic-700.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/readex-pro-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-sans: "Readex Pro", "Source Sans Pro", sans-serif;
+  --breakpoint-xs: 380px;
+  --text-xxs: 0.5rem;
+
+  --color-canvas: rgb(241 245 249);
+  --color-surface: rgb(255 255 255);
+  --color-surface-subtle: rgb(226 232 240);
+  --color-border: rgb(203 213 225);
+  --color-ink: rgb(15 23 42);
+  --color-ink-muted: rgb(71 85 105);
+
+  --color-button: rgb(255 255 255);
+  --color-button-hover: rgb(241 245 249);
+  --color-button-text: rgb(15 23 42);
+  --color-button-muted: rgb(203 213 225);
+  --color-button-muted-text: rgb(100 116 139);
+
+  --color-accent: rgb(13 148 136);
+  --color-accent-hover: rgb(15 118 110);
+  --color-accent-text: rgb(255 255 255);
+
+  --color-note: rgb(2 132 199);
+  --color-note-subtle: rgb(186 230 253);
+  --color-note-subtle-text: rgb(12 74 110);
+  --color-note-text: rgb(3 105 161);
+
+  --color-danger: rgb(220 38 38);
+  --color-danger-surface: rgb(254 226 226);
+  --color-danger-text: rgb(153 27 27);
+
+  --color-board-bg: rgb(255 255 255);
+  --color-board-border: rgb(51 65 85);
+  --color-cell-highlight: rgb(226 232 240);
+  --color-cell-match: rgb(186 230 253);
+  --color-cell-conflict: rgb(254 202 202);
+  --color-grid-line: rgb(203 213 225);
+  --color-grid-box: rgb(71 85 105);
+
+  --color-digit-given: rgb(15 23 42);
+  --color-digit-user: rgb(15 118 110);
+  --color-digit-match: rgb(146 64 14);
+  --color-digit-conflict: rgb(185 28 28);
+
+  --color-overlay: rgb(255 255 255);
+}
+
+@layer base {
+  :root,
+  [data-theme="default"][data-color-mode="light"] {
+    color-scheme: light;
+    --color-canvas: rgb(245 241 234);
+    --color-surface: rgb(255 255 255);
+    --color-surface-subtle: rgb(239 240 255);
+    --color-border: rgb(226 219 208);
+    --color-ink: rgb(29 26 21);
+    --color-ink-muted: rgb(107 98 86);
+
+    --color-button: rgb(255 255 255);
+    --color-button-hover: rgb(245 241 234);
+    --color-button-text: rgb(29 26 21);
+    --color-button-muted: rgb(211 212 248);
+    --color-button-muted-text: rgb(111 103 90);
+
+    --color-accent: rgb(74 66 139);
+    --color-accent-hover: rgb(56 45 119);
+    --color-accent-text: rgb(255 255 255);
+
+    --color-note: rgb(56 45 119);
+    --color-note-subtle: rgb(239 240 255);
+    --color-note-subtle-text: rgb(56 45 119);
+    --color-note-text: rgb(56 45 119);
+
+    --color-danger: rgb(163 39 28);
+    --color-danger-surface: rgb(253 232 230);
+    --color-danger-text: rgb(140 30 20);
+
+    --color-board-bg: rgb(255 255 255);
+    --color-board-border: rgb(58 53 44);
+    --color-cell-highlight: rgb(239 240 255);
+    --color-cell-match: rgb(211 212 248);
+    --color-cell-conflict: rgb(253 226 225);
+    --color-grid-line: rgb(222 214 201);
+    --color-grid-box: rgb(58 53 44);
+
+    --color-digit-given: rgb(29 26 21);
+    --color-digit-user: rgb(56 45 119);
+    --color-digit-match: rgb(122 74 18);
+    --color-digit-conflict: rgb(163 39 28);
+
+    --color-overlay: rgb(255 255 255);
+
+    --color-circle-1: rgb(20 184 166);
+    --color-circle-2: rgb(13 148 136);
+    --color-circle-3: rgb(45 212 191);
+    --color-circle-note-1: rgb(14 165 233);
+    --color-circle-note-2: rgb(2 132 199);
+    --color-circle-note-3: rgb(56 189 248);
+    --color-circle-text: rgb(255 255 255);
+  }
+
+  [data-theme="default"][data-color-mode="dark"] {
+    color-scheme: dark;
+    --color-canvas: rgb(20 18 15);
+    --color-surface: rgb(30 27 23);
+    --color-surface-subtle: rgb(34 33 55);
+    --color-border: rgb(63 60 102);
+    --color-ink: rgb(246 241 233);
+    --color-ink-muted: rgb(189 179 166);
+
+    --color-button: rgb(30 27 23);
+    --color-button-hover: rgb(38 34 41);
+    --color-button-text: rgb(246 241 233);
+    --color-button-muted: rgb(63 60 102);
+    --color-button-muted-text: rgb(155 145 132);
+
+    --color-accent: rgb(169 166 250);
+    --color-accent-hover: rgb(196 195 255);
+    --color-accent-text: rgb(17 16 26);
+
+    --color-note: rgb(196 195 255);
+    --color-note-subtle: rgb(34 33 55);
+    --color-note-subtle-text: rgb(196 195 255);
+    --color-note-text: rgb(196 195 255);
+
+    --color-danger: rgb(240 138 122);
+    --color-danger-surface: rgb(58 32 32);
+    --color-danger-text: rgb(240 138 122);
+
+    --color-board-bg: rgb(30 27 23);
+    --color-board-border: rgb(107 103 149);
+    --color-cell-highlight: rgb(34 33 55);
+    --color-cell-match: rgb(44 42 72);
+    --color-cell-conflict: rgb(74 38 38);
+    --color-grid-line: rgb(50 47 42);
+    --color-grid-box: rgb(107 103 149);
+
+    --color-digit-given: rgb(246 241 233);
+    --color-digit-user: rgb(196 195 255);
+    --color-digit-match: rgb(228 181 114);
+    --color-digit-conflict: rgb(240 138 122);
+
+    --color-overlay: rgb(30 27 23);
+
+    --color-circle-1: rgb(20 184 166);
+    --color-circle-2: rgb(13 148 136);
+    --color-circle-3: rgb(45 212 191);
+    --color-circle-note-1: rgb(14 165 233);
+    --color-circle-note-2: rgb(2 132 199);
+    --color-circle-note-3: rgb(56 189 248);
+    --color-circle-text: rgb(255 255 255);
+  }
+
+  [data-theme="paper"][data-color-mode="light"] {
+    color-scheme: light;
+    --color-canvas: rgb(244 239 230);
+    --color-surface: rgb(251 248 243);
+    --color-surface-subtle: rgb(234 225 210);
+    --color-border: rgb(214 203 184);
+    --color-ink: rgb(41 35 29);
+    --color-ink-muted: rgb(107 95 82);
+
+    --color-button: rgb(251 248 243);
+    --color-button-hover: rgb(239 231 216);
+    --color-button-text: rgb(41 35 29);
+    --color-button-muted: rgb(223 213 196);
+    --color-button-muted-text: rgb(124 112 98);
+
+    --color-accent: rgb(180 83 9);
+    --color-accent-hover: rgb(146 64 14);
+    --color-accent-text: rgb(255 255 255);
+
+    --color-note: rgb(37 99 235);
+    --color-note-subtle: rgb(219 234 254);
+    --color-note-subtle-text: rgb(30 58 138);
+    --color-note-text: rgb(15 118 110);
+
+    --color-danger: rgb(220 38 38);
+    --color-danger-surface: rgb(254 226 226);
+    --color-danger-text: rgb(153 27 27);
+
+    --color-board-bg: rgb(255 253 249);
+    --color-board-border: rgb(92 79 65);
+    --color-cell-highlight: rgb(239 231 216);
+    --color-cell-match: rgb(253 230 138);
+    --color-cell-conflict: rgb(254 202 202);
+    --color-grid-line: rgb(214 203 184);
+    --color-grid-box: rgb(107 91 73);
+
+    --color-digit-given: rgb(28 25 23);
+    --color-digit-user: rgb(29 78 216);
+    --color-digit-match: rgb(146 64 14);
+    --color-digit-conflict: rgb(185 28 28);
+
+    --color-overlay: rgb(251 248 243);
+
+    --color-circle-1: rgb(217 119 6);
+    --color-circle-2: rgb(180 83 9);
+    --color-circle-3: rgb(245 158 11);
+    --color-circle-note-1: rgb(59 130 246);
+    --color-circle-note-2: rgb(37 99 235);
+    --color-circle-note-3: rgb(96 165 250);
+    --color-circle-text: rgb(255 255 255);
+  }
+
+  [data-theme="paper"][data-color-mode="dark"] {
+    color-scheme: dark;
+    --color-canvas: rgb(28 25 23);
+    --color-surface: rgb(41 37 36);
+    --color-surface-subtle: rgb(68 64 60);
+    --color-border: rgb(87 83 78);
+    --color-ink: rgb(245 240 230);
+    --color-ink-muted: rgb(168 162 158);
+
+    --color-button: rgb(68 64 60);
+    --color-button-hover: rgb(87 83 78);
+    --color-button-text: rgb(245 240 230);
+    --color-button-muted: rgb(53 49 46);
+    --color-button-muted-text: rgb(145 138 132);
+
+    --color-accent: rgb(217 119 6);
+    --color-accent-hover: rgb(245 158 11);
+    --color-accent-text: rgb(255 255 255);
+
+    --color-note: rgb(59 130 246);
+    --color-note-subtle: rgb(30 58 138);
+    --color-note-subtle-text: rgb(219 234 254);
+    --color-note-text: rgb(94 234 212);
+
+    --color-danger: rgb(239 68 68);
+    --color-danger-surface: rgb(127 29 29);
+    --color-danger-text: rgb(254 202 202);
+
+    --color-board-bg: rgb(41 37 36);
+    --color-board-border: rgb(138 128 118);
+    --color-cell-highlight: rgb(57 52 49);
+    --color-cell-match: rgb(82 74 64);
+    --color-cell-conflict: rgb(127 29 29);
+    --color-grid-line: rgb(74 69 65);
+    --color-grid-box: rgb(168 158 148);
+
+    --color-digit-given: rgb(250 245 235);
+    --color-digit-user: rgb(147 197 253);
+    --color-digit-match: rgb(252 211 77);
+    --color-digit-conflict: rgb(254 202 202);
+
+    --color-overlay: rgb(18 16 14);
+
+    --color-circle-1: rgb(217 119 6);
+    --color-circle-2: rgb(180 83 9);
+    --color-circle-3: rgb(245 158 11);
+    --color-circle-note-1: rgb(59 130 246);
+    --color-circle-note-2: rgb(37 99 235);
+    --color-circle-note-3: rgb(96 165 250);
+    --color-circle-text: rgb(255 255 255);
+  }
+
+  [data-theme="high-contrast"][data-color-mode="light"] {
+    color-scheme: light;
+    --color-canvas: rgb(255 255 255);
+    --color-surface: rgb(255 255 255);
+    --color-surface-subtle: rgb(229 229 229);
+    --color-border: rgb(23 23 23);
+    --color-ink: rgb(0 0 0);
+    --color-ink-muted: rgb(38 38 38);
+
+    --color-button: rgb(255 255 255);
+    --color-button-hover: rgb(229 229 229);
+    --color-button-text: rgb(0 0 0);
+    --color-button-muted: rgb(212 212 212);
+    --color-button-muted-text: rgb(64 64 64);
+
+    --color-accent: rgb(0 71 171);
+    --color-accent-hover: rgb(0 53 128);
+    --color-accent-text: rgb(255 255 255);
+
+    --color-note: rgb(109 40 217);
+    --color-note-subtle: rgb(221 214 254);
+    --color-note-subtle-text: rgb(46 16 101);
+    --color-note-text: rgb(91 33 182);
+
+    --color-danger: rgb(185 28 28);
+    --color-danger-surface: rgb(254 202 202);
+    --color-danger-text: rgb(127 29 29);
+
+    --color-board-bg: rgb(255 255 255);
+    --color-board-border: rgb(0 0 0);
+    --color-cell-highlight: rgb(229 231 235);
+    --color-cell-match: rgb(253 224 71);
+    --color-cell-conflict: rgb(252 165 165);
+    --color-grid-line: rgb(82 82 82);
+    --color-grid-box: rgb(0 0 0);
+
+    --color-digit-given: rgb(0 0 0);
+    --color-digit-user: rgb(0 71 171);
+    --color-digit-match: rgb(0 0 0);
+    --color-digit-conflict: rgb(127 29 29);
+
+    --color-overlay: rgb(255 255 255);
+
+    --color-circle-1: rgb(0 88 204);
+    --color-circle-2: rgb(0 71 171);
+    --color-circle-3: rgb(37 116 230);
+    --color-circle-note-1: rgb(124 58 237);
+    --color-circle-note-2: rgb(109 40 217);
+    --color-circle-note-3: rgb(139 92 246);
+    --color-circle-text: rgb(255 255 255);
+  }
+
+  [data-theme="high-contrast"][data-color-mode="dark"] {
+    color-scheme: dark;
+    --color-canvas: rgb(10 12 16);
+    --color-surface: rgb(17 21 28);
+    --color-surface-subtle: rgb(33 40 52);
+    --color-border: rgb(122 130 142);
+    --color-ink: rgb(255 255 255);
+    --color-ink-muted: rgb(201 209 217);
+
+    --color-button: rgb(26 32 44);
+    --color-button-hover: rgb(42 50 66);
+    --color-button-text: rgb(255 255 255);
+    --color-button-muted: rgb(22 27 34);
+    --color-button-muted-text: rgb(139 148 158);
+
+    --color-accent: rgb(31 111 235);
+    --color-accent-hover: rgb(56 139 253);
+    --color-accent-text: rgb(255 255 255);
+
+    --color-note: rgb(137 87 229);
+    --color-note-subtle: rgb(59 35 110);
+    --color-note-subtle-text: rgb(237 233 254);
+    --color-note-text: rgb(165 214 255);
+
+    --color-danger: rgb(248 81 73);
+    --color-danger-surface: rgb(103 6 12);
+    --color-danger-text: rgb(255 220 215);
+
+    --color-board-bg: rgb(1 4 9);
+    --color-board-border: rgb(208 215 222);
+    --color-cell-highlight: rgb(28 36 51);
+    --color-cell-match: rgb(31 58 95);
+    --color-cell-conflict: rgb(103 6 12);
+    --color-grid-line: rgb(72 79 88);
+    --color-grid-box: rgb(208 215 222);
+
+    --color-digit-given: rgb(255 255 255);
+    --color-digit-user: rgb(121 192 255);
+    --color-digit-match: rgb(255 211 61);
+    --color-digit-conflict: rgb(255 220 215);
+
+    --color-overlay: rgb(1 4 9);
+
+    --color-circle-1: rgb(56 139 253);
+    --color-circle-2: rgb(31 111 235);
+    --color-circle-3: rgb(88 166 255);
+    --color-circle-note-1: rgb(163 113 247);
+    --color-circle-note-2: rgb(137 87 229);
+    --color-circle-note-3: rgb(188 140 255);
+    --color-circle-text: rgb(255 255 255);
+  }
+
+  body {
+    @apply bg-canvas text-ink transition-colors duration-150;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+}
+
+@page {
+  margin: 12mm;
+}
+
+@media print {
+  :root,
+  [data-theme][data-color-mode] {
+    color-scheme: light;
+    --color-canvas: rgb(255 255 255);
+    --color-surface: rgb(255 255 255);
+    --color-surface-subtle: rgb(245 245 245);
+    --color-border: rgb(148 163 184);
+    --color-ink: rgb(0 0 0);
+    --color-ink-muted: rgb(75 85 99);
+
+    --color-board-bg: rgb(255 255 255);
+    --color-board-border: rgb(0 0 0);
+    --color-cell-highlight: rgb(255 255 255);
+    --color-cell-match: rgb(255 255 255);
+    --color-cell-conflict: rgb(255 255 255);
+    --color-grid-line: rgb(148 163 184);
+    --color-grid-box: rgb(0 0 0);
+
+    --color-digit-given: rgb(0 0 0);
+    --color-digit-user: rgb(71 85 105);
+    --color-digit-match: rgb(0 0 0);
+    --color-digit-conflict: rgb(71 85 105);
+    --color-note-text: rgb(100 116 139);
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: auto;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-game-width {
+    width: 100%;
+    max-width: 160mm;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .print-board {
+    width: 100% !important;
+    max-width: 160mm !important;
+    margin-left: auto;
+    margin-right: auto;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-select-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 68mm) !important;
+    justify-content: center;
+    column-gap: 14mm !important;
+    row-gap: 5mm !important;
+  }
+
+  .print-select-header {
+    width: 100%;
+    max-width: 150mm;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .print-preview-card {
+    width: 68mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media print and (orientation: landscape) {
+  .print-game-width,
+  .print-board {
+    max-width: 145mm !important;
+  }
+
+  .print-select-grid {
+    grid-template-columns: repeat(3, 68mm) !important;
+    column-gap: 10mm !important;
+  }
+
+  .print-select-header {
+    max-width: 224mm;
+  }
+}
+
+.brand-logo {
+  background-image: url('./assets/logo.svg');
+  background-repeat: no-repeat;
+  background-position: center right;
+  background-size: contain;
+}
+[data-color-mode='dark'] .brand-logo {
+  background-image: url('./assets/logo-dark.svg');
+}
