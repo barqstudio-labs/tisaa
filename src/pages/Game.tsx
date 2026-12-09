@@ -386,7 +386,7 @@ const GameInner = ({onAdvance}: {onAdvance: () => void}) => {
             </div>
           </div>
         </header>
-        <div className="mt-3 flex flex-col gap-4 sm:mt-4 md:flex-row md:items-start print:mt-6 print:block">
+        <div className="mt-3 flex flex-col gap-4 sm:mt-4 md:flex-row md:items-center print:mt-6 print:block">
           <main className="w-full min-w-0 md:flex-1 print:w-full">
             <Sudoku
               showWrongEntries={userPreferencesState.showWrongEntries && !pausedGame}
