@@ -29,7 +29,7 @@
   "about_legacy_domain": "Super Sudoku 最初在 {{legacyDomain}} 上运行。要访问保存在该网址的游戏进度和设置，请继续在那里游玩。",
   "created_by": "由 Tom Nick 创建。",
   "report_issue": "如果你发现 Bug 或遇到问题，请在以下地址反馈：",
-  "congrats": "🎉 恭喜，你完成了！🎉",
+  "congrats": "恭喜，你完成了！",
   "solved_times": "你已解出该数独 {{count}} 次",
   "solved_time": "你已解出该数独 {{count}} 次",
   "best_time": "最佳时间：{{time}}",

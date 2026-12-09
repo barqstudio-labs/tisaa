@@ -29,7 +29,7 @@
   "about_legacy_domain": "Super Sudoku était à l’origine disponible sur {{legacyDomain}}. Continue à jouer sur ce site pour retrouver les parties et les réglages enregistrés à cette adresse.",
   "created_by": "Créé par Tom Nick, traduit en français par Jaybi. ",
   "report_issue": "Si vous trouvez un bug, merci de le signaler sur",
-  "congrats": "🎉 Bravo, vous avez gagné ! 🎉",
+  "congrats": "Bravo, vous avez gagné !",
   "solved_times": "Vous avez résolu ce sudoku {{count}} fois",
   "solved_time": "Vous avez résolu ce sudoku {{count}} fois",
   "best_time": "Meilleur temps : {{time}}",

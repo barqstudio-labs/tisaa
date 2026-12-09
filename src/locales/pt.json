@@ -29,7 +29,7 @@
   "about_legacy_domain": "O Super Sudoku estava disponível originalmente em {{legacyDomain}}. Continue jogando lá para acessar as partidas e configurações que você salvou nesse endereço.",
   "created_by": "Criado por Tom Nick.",
   "report_issue": "Se você encontrar um bug ou tiver algum problema, por favor reporte em",
-  "congrats": "🎉 Parabéns, você venceu! 🎉",
+  "congrats": "Parabéns, você venceu!",
   "solved_times": "Você resolveu este sudoku {{count}} vezes",
   "solved_time": "Você resolveu este sudoku {{count}} vez",
   "best_time": "Melhor tempo: {{time}}",
