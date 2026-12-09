@@ -50,7 +50,7 @@ const RESOURCES: Record<Language, Record<TranslationKey, string>> = {
 // Detect saved or browser language and return a supported language
 const getBrowserLanguage = (): Language => {
   if (typeof window === "undefined") {
-    return Language.EN;
+    return Language.AR;
   }
 
   const savedLang = safeGetStorageItem("language");
@@ -58,8 +58,8 @@ const getBrowserLanguage = (): Language => {
     return savedLang as Language;
   }
 
-  const browserLang = typeof navigator !== "undefined" ? navigator.language?.split("-")[0]?.toLowerCase() : undefined;
-  return LANGUAGES.find((lang) => lang === browserLang) ?? Language.EN;
+  // Arabic-first: a first visit opens in Arabic whatever the browser language is.
+  return Language.AR;
 };
 
 function applyDocumentLanguage(lang: Language): void {
