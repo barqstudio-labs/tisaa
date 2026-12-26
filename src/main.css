@@ -557,3 +557,9 @@ input[type="range"] { height: 44px !important; }
     scroll-behavior: auto !important;
   }
 }
+
+/* a11y: hub footer link */
+p.hub-foot a, .hub-foot a { display: inline-flex !important; align-items: center !important; min-height: 44px !important; }
+
+/* a11y: notes badge contrast (9px off-label on surface-subtle) */
+span.bg-surface-subtle.text-ink-muted { color: var(--color-ink) !important; }
