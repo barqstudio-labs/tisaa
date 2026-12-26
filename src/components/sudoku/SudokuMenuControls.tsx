@@ -59,7 +59,7 @@ const NotesButton: React.FC<{
     >
       <span
         className={clsx(
-          "absolute top-1 right-1 rounded px-1 py-0.5 text-[9px] leading-none font-semibold tracking-wide md:top-1.5 md:right-1.5 md:px-1.5 md:text-[10px]",
+          "absolute top-0 right-0 rounded px-1 py-0 text-[9px] leading-none font-semibold tracking-wide md:top-0.5 md:right-0.5 md:px-1.5 md:text-[10px]",
           notesMode ? "bg-accent-text/20 text-accent-text" : "bg-surface-subtle text-ink-muted",
         )}
       >
