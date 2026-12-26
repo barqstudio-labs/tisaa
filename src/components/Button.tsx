@@ -36,7 +36,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         onClick={onClick}
         type={type}
         className={clsx(
-          "rounded-sm border shadow-sm transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50",
+          "rounded-sm border shadow-sm transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-70",
           SIZE_CLASSES[size],
           VARIANT_CLASSES[variant],
           className,
